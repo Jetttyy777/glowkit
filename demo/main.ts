@@ -62,7 +62,11 @@ pauseBtn.onclick = () => {
 };
 
 // ---- beat sources ----
-type Mode = "silent" | "detected" | "scheduled";
+type Mode = "track" | "silent" | "detected" | "scheduled";
+let current: Mode = "silent";
+let trackCtx: AudioContext | null = null;
+let trackBuf: Promise<AudioBuffer> | null = null;
+let trackSrc: AudioBufferSourceNode | null = null;
 let synth: Synth | null = null;
 let stopAnalyser: (() => void) | null = null;
 let silentRaf = 0;
@@ -74,12 +78,47 @@ function stopAll() {
   stopAnalyser = null;
   synth?.stop();
   synth = null;
+  trackSrc?.stop();
+  trackSrc = null;
   glow.setPulse(null);
 }
 
 function setMode(mode: Mode) {
   stopAll();
-  for (const m of ["silent", "detected", "scheduled"]) $(`m-${m}`).classList.toggle("on", m === mode);
+  current = mode;
+  for (const m of ["track", "silent", "detected", "scheduled"]) $(`m-${m}`).classList.toggle("on", m === mode);
+  if (mode === "track") {
+    // The default: a real song, decoded and played in a loop, through the same
+    // AnalyserNode -> fromAnalyser -> feed path any audio would take.
+    startBtn.hidden = true;
+    trackCtx ??= new AudioContext();
+    const ctx = trackCtx;
+    void ctx.resume();
+    trackBuf ??= fetch("./track.mp3")
+      .then((r) => r.arrayBuffer())
+      .then((b) => ctx.decodeAudioData(b));
+    trackBuf.then(
+      (buf) => {
+        if (current !== "track" || trackSrc) return;
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+        const an = ctx.createAnalyser();
+        an.fftSize = 1024;
+        an.smoothingTimeConstant = 0.2;
+        src.connect(ctx.destination);
+        src.connect(an);
+        src.start();
+        trackSrc = src;
+        stopAnalyser = fromAnalyser(an, (f) => glow.feed(f));
+      },
+      () => {
+        trackBuf = null;
+        if (current === "track") setMode("detected");
+      },
+    );
+    return;
+  }
   if (mode === "silent") {
     // No audio: a synthetic beat pushed in as analyser-style frames.
     const beat = syntheticBeat(BPM);
@@ -116,9 +155,13 @@ function setMode(mode: Mode) {
   };
   silentRaf = requestAnimationFrame(breathe);
 }
+const startBtn = $<HTMLButtonElement>("start");
+startBtn.onclick = () => setMode("track");
+$("m-track").onclick = () => setMode("track");
 $("m-silent").onclick = () => setMode("silent");
 $("m-detected").onclick = () => setMode("detected");
 $("m-scheduled").onclick = () => setMode("scheduled");
+// Browsers only start audio after a click, so the page opens on the silent beat with a play button.
 setMode("silent");
 
 // ---- HUD ----

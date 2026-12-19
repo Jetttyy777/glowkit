@@ -1,8 +1,6 @@
 # glow kit
 
-![glow kit demo: glow, fire, marquee, bezel, fireworks and stardust on a beat](docs/demo.gif)
-
-[![glow kit showcase: all 12 styles cut to a track](docs/showcase.jpg)](https://jetttyy777.github.io/glowkit/media/showcase.mp4)
+[![glow kit demo: bars, scope and beams on a drop](docs/demo.gif)](https://jetttyy777.github.io/glowkit/media/showcase.mp4)
 
 [▶ watch the full showcase (with sound)](https://jetttyy777.github.io/glowkit/media/showcase.mp4) · [try the live demo](https://jetttyy777.github.io/glowkit/)
 
@@ -15,8 +13,8 @@ you push the music in. glow kit never opens a mic or any input device: feed it f
 `AnalyserNode` you already have, call `kick()` on beats you already know, or drive the pulse
 yourself.
 
-run the demo page locally with `npm run demo`. it has a built-in drum machine, so no audio file
-and no mic needed.
+run the demo page locally with `npm run demo`. it plays an original track made for it, or a
+built-in drum machine. no mic needed.
 
 ## install
 

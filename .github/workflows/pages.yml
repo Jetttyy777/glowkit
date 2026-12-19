@@ -31,7 +31,7 @@ jobs:
       - name: Add the showcase video
         run: |
           mkdir -p demo-dist/media
-          cp docs/showcase.mp4 docs/showcase.jpg demo-dist/media/
+          cp docs/showcase.mp4 demo-dist/media/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

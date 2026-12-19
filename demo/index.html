@@ -27,13 +27,16 @@
       select, input[type="range"] { width: 150px; }
       button { font: inherit; color: inherit; background: #2b2f4a; border: 1px solid #454a70; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
       button.on { background: #4b4fa0; }
-      .modes { display: flex; gap: 6px; }
+      .modes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
       .swatches { display: flex; gap: 6px; flex-wrap: wrap; }
       .swatches button { padding: 0; width: 28px; height: 18px; border-radius: 4px; }
       .colors input { width: 34px; height: 22px; padding: 0; border: 0; background: none; }
       .hud { opacity: .6; font-variant-numeric: tabular-nums; margin-top: 8px; }
       .err { color: #ff8a8a; }
       .hint { opacity: .55; font-size: 12px; margin-top: 6px; }
+      .start { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 16px;
+        padding: 12px 22px; border-radius: 999px; background: rgba(75,79,160,.9); border-color: #7b80d8; }
+      .start[hidden] { display: none; }
     </style>
   </head>
   <body>
@@ -53,14 +56,16 @@
       <div class="row colors"><label>Colors</label><span id="pickers"></span></div>
       <div class="row"><label>Beat</label>
         <div class="modes">
+          <button id="m-track" title="An original track, analysed live">Track</button>
           <button id="m-silent" class="on" title="A synthetic beat, no sound">Silent</button>
           <button id="m-detected" title="A synth drum machine, analysed live">Detected</button>
           <button id="m-scheduled" title="The same synth, kicks sent straight to the light">Scheduled</button>
         </div></div>
       <div class="row"><button id="pause">Pause</button></div>
       <div class="hud" id="hud"></div>
-      <div class="hint">Sound comes from a small synth in this page. No microphone, no audio files.</div>
+      <div class="hint">Music: an original track made for this demo, or a small synth in the page. No microphone.</div>
     </div>
+    <button id="start" class="start">&#9654; play with music</button>
     <script type="module" src="./main.ts"></script>
   </body>
 </html>
