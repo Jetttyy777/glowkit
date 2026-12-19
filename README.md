@@ -2,9 +2,9 @@
 
 ![glow kit demo: glow, fire, marquee, bezel, fireworks and stardust on a beat](docs/demo.gif)
 
-[![glow kit showcase: all 12 styles cut to a track](docs/showcase.jpg)](docs/showcase.mp4)
+[![glow kit showcase: all 12 styles cut to a track](docs/showcase.jpg)](https://jetttyy777.github.io/glowkit/media/showcase.mp4)
 
-[▶ watch the full showcase (with sound)](docs/showcase.mp4)
+[▶ watch the full showcase (with sound)](https://jetttyy777.github.io/glowkit/media/showcase.mp4) · [try the live demo](https://jetttyy777.github.io/glowkit/)
 
 beat-synced edge lights for the web. glow kit draws a light around the edges of a canvas (the
 whole frame, the corners, the top or the bottom) that breathes with how loud the music is and hits
