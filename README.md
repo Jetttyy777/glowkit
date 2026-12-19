@@ -2,6 +2,10 @@
 
 ![glow kit demo: glow, fire, marquee, bezel, fireworks and stardust on a beat](docs/demo.gif)
 
+[![glow kit showcase: all 12 styles cut to a track](docs/showcase.jpg)](docs/showcase.mp4)
+
+[▶ watch the full showcase (with sound)](docs/showcase.mp4)
+
 beat-synced edge lights for the web. glow kit draws a light around the edges of a canvas (the
 whole frame, the corners, the top or the bottom) that breathes with how loud the music is and hits
 on every kick. 12 styles, from a soft album glow to fire, fireworks, a chrome bezel and an LED
@@ -208,6 +212,8 @@ npm run demo       # the demo page at http://localhost:5173
 
 the shader hash is the public-domain "lowbias32" integer hash by Chris Wellons. the bloom is the
 dual-Kawase technique (Marius Bjørge, 2015). everything else is original.
+
+music in the showcase: original, made for this demo.
 
 ## license
 
