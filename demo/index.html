@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Permissions-Policy" content="microphone=()" />
+    <title>Glow kit demo</title>
+    <style>
+      :root { color-scheme: dark; font: 13px/1.4 system-ui, sans-serif; }
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #07080d; color: #e6e8f0; }
+      /* a made-up dark desktop under the light */
+      .desk { position: fixed; inset: 0; background:
+          radial-gradient(1200px 700px at 20% 15%, #1b2140 0%, transparent 60%),
+          radial-gradient(900px 600px at 85% 80%, #2a1736 0%, transparent 60%),
+          linear-gradient(160deg, #0b0d18, #06070c); }
+      .win { position: absolute; border-radius: 10px; background: rgba(255,255,255,.04);
+        border: 1px solid rgba(255,255,255,.07); box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+      .win::before { content: ""; display: block; height: 28px; border-bottom: 1px solid rgba(255,255,255,.06); }
+      .w1 { left: 8%; top: 14%; width: 34%; height: 40%; }
+      .w2 { left: 52%; top: 30%; width: 30%; height: 46%; }
+      canvas#light { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; }
+      .panel { position: fixed; right: 24px; top: 24px; width: 270px; padding: 14px 16px; border-radius: 12px;
+        background: rgba(14,16,26,.82); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.08); }
+      .panel h1 { font-size: 15px; margin: 0 0 10px; letter-spacing: .02em; }
+      .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 7px 0; }
+      .row label { opacity: .75; }
+      select, input[type="range"] { width: 150px; }
+      button { font: inherit; color: inherit; background: #2b2f4a; border: 1px solid #454a70; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+      button.on { background: #4b4fa0; }
+      .modes { display: flex; gap: 6px; }
+      .swatches { display: flex; gap: 6px; flex-wrap: wrap; }
+      .swatches button { padding: 0; width: 28px; height: 18px; border-radius: 4px; }
+      .colors input { width: 34px; height: 22px; padding: 0; border: 0; background: none; }
+      .hud { opacity: .6; font-variant-numeric: tabular-nums; margin-top: 8px; }
+      .err { color: #ff8a8a; }
+      .hint { opacity: .55; font-size: 12px; margin-top: 6px; }
+    </style>
+  </head>
+  <body>
+    <div class="desk"><div class="win w1"></div><div class="win w2"></div></div>
+    <canvas id="light"></canvas>
+    <div class="panel">
+      <h1>Glow kit</h1>
+      <div class="row"><label for="style">Style</label><select id="style"></select></div>
+      <div class="row"><label for="position">Edges</label>
+        <select id="position"><option value="all">All</option><option value="corners">Corners</option><option value="top">Top</option><option value="bottom">Bottom</option></select></div>
+      <div class="row"><label for="thickness">Thickness</label><input id="thickness" type="range" min="2" max="40" step="1" value="5" /></div>
+      <div class="row"><label for="glow">Glow</label><input id="glow" type="range" min="0" max="1" step="0.01" value="0.4" /></div>
+      <div class="row"><label for="brightness">Brightness</label><input id="brightness" type="range" min="0" max="1" step="0.01" value="1" /></div>
+      <div class="row"><label for="speed">Speed</label><input id="speed" type="range" min="0" max="1" step="0.01" value="0.5" /></div>
+      <div class="row"><label for="lite">Lite (30 fps)</label><input id="lite" type="checkbox" /></div>
+      <div class="row"><label>Palette</label><div class="swatches" id="presets"></div></div>
+      <div class="row colors"><label>Colors</label><span id="pickers"></span></div>
+      <div class="row"><label>Beat</label>
+        <div class="modes">
+          <button id="m-silent" class="on" title="A synthetic beat, no sound">Silent</button>
+          <button id="m-detected" title="A synth drum machine, analysed live">Detected</button>
+          <button id="m-scheduled" title="The same synth, kicks sent straight to the light">Scheduled</button>
+        </div></div>
+      <div class="row"><button id="pause">Pause</button></div>
+      <div class="hud" id="hud"></div>
+      <div class="hint">Sound comes from a small synth in this page. No microphone, no audio files.</div>
+    </div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,74 @@
+{
+  "name": "glowkit",
+  "version": "0.1.0",
+  "description": "Beat-synced WebGL2 edge lights for the web: 12 styles, one call to start, any audio source.",
+  "license": "MIT",
+  "author": "Jet",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jetttyy777/glowkit.git"
+  },
+  "homepage": "https://github.com/Jetttyy777/glowkit#readme",
+  "bugs": {
+    "url": "https://github.com/Jetttyy777/glowkit/issues"
+  },
+  "keywords": [
+    "webgl",
+    "webgl2",
+    "edge-light",
+    "ambilight",
+    "visualizer",
+    "music",
+    "beat",
+    "shader",
+    "glow"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles": {
+      "types": "./dist/styles/index.d.ts",
+      "import": "./dist/styles/index.js"
+    },
+    "./styles/*": {
+      "types": "./dist/styles/*.d.ts",
+      "import": "./dist/styles/*.js"
+    },
+    "./audio": {
+      "types": "./dist/audio/index.d.ts",
+      "import": "./dist/audio/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "demo": "vite",
+    "demo:build": "vite build",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^5.1.2"
+  }
+}
